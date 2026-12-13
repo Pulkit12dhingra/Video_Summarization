@@ -1,0 +1,9 @@
+[project]
+name = "video-summarization"
+version = "0.1.0"
+description = "Video lecture summarization with speech transcription and retrieval-augmented generation"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
