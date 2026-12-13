@@ -1,6 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from utils.transcription import transcribe_audio
+from utils.transcription import save_transcript, transcribe_audio
 
 
 class FakeSource:
@@ -54,6 +56,18 @@ class TranscriptionTests(unittest.TestCase):
         self.assertEqual(speech.events[0][1], "audio/saved_audio.wav")
         self.assertEqual(speech.events[1][2], 0.3)
         self.assertEqual(speech.events[3][1], "recorded-audio")
+
+    def test_transcript_is_saved_as_utf8_and_directory_is_created(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output = save_transcript(
+                "A deterministic transcript.", "saved_text", temporary_directory
+            )
+
+            self.assertEqual(
+                Path(output).read_text(encoding="utf-8"),
+                "A deterministic transcript.",
+            )
+            self.assertEqual(Path(output).name, "saved_text.txt")
 
     def test_recognition_error_is_not_silently_swallowed(self):
         class FailingRecognizer(FakeRecognizer):

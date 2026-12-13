@@ -9,7 +9,7 @@ import os
 # speech recognition
 import speech_recognition as sr
 
-from utils.transcription import transcribe_audio
+from utils.transcription import save_transcript, transcribe_audio
 
 # download the video
 def download(url,filename,directory = "video" ,save_format = "mp4"):
@@ -42,10 +42,5 @@ def audio_from_video(video_file,audio_filename,directory = 'audio',save_format =
 def get_text_from_audio(target_file,save_filename,directory = 'text_output'):
 
     transcript = transcribe_audio(target_file, sr)
-    os.makedirs(directory, exist_ok=True)
-    filename = os.path.join(directory, save_filename + '.txt')
-
-    with open(filename, "w", encoding="utf-8") as text_file:
-        text_file.write(transcript)
-
+    save_transcript(transcript, save_filename, directory)
     return transcript
